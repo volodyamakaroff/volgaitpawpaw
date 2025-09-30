@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoSport Pro - Премиум сервис</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0c0c0c;
+            --secondary: #1a1a1a;
+            --accent: #e10600;
+            --accent-light: #ff2a23;
+            --light: #f5f5f5;
+            --gray: #8a8a8a;
+            --dark-gray: #2a2a2a;
+            --success: #00a650;
+            --warning: #ff9f00;
+            --card-bg: linear-gradient(145deg, #1a1a1a, #222222);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary);
+            color: var(--light);
+            max-width: 375px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(225, 6, 0, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(225, 6, 0, 0.05) 0%, transparent 20%);
+            padding-bottom: 80px;
+        }
+        
+        .container {
+            padding: 16px;
+        }
+        
+        /* Шапка */
+        header {
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 16px;
+            border-bottom: 2px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--accent), transparent);
+        }
+        
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            background: linear-gradient(135deg, var(--accent), #ff4d4d);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transform: rotate(15deg);
+        }
+        
+        .logo-text {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: linear-gradient(to right, #fff, #ff8a8a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .notification-bell {
+            position: relative;
+            font-size: 20px;
+            color: var(--gray);
+            background: rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .notification-bell::after {
+            content: "3";
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--accent);
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #ff4d4d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+        
+        .user-details {
+            flex: 1;
+        }
+        
+        .user-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .user-location {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        .user-stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--dark-gray);
+        }
+        
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+        
+        /* Карточки */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--dark-gray);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 16px 16px 0 0;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-title i {
+            color: var(--accent);
+        }
+        
+        /* Кнопки */
+        .btn {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--accent), var(--accent-light));
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: var(--dark-gray);
+            color: var(--light);
+            border: 1px solid #444;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(to right, #b30000, var(--accent));
+            color: white;
+        }
+        
+        .btn-sm {
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(225, 6, 0, 0.3);
+        }
+        
+        /* Список автомобилей */
+        .car-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .car-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background-color: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            border-left: 3px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+        
+        .car-item:hover {
+            background-color: rgba(255,255,255,0.08);
+            transform: translateX(5px);
+        }
+        
+        .car-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent), #ff4d4d);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        
+        .car-info {
+            flex: 1;
+        }
+        
+        .car-model {
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .car-details {
+            display: flex;
+            gap: 10px;
+            margin-top: 4px;
+        }
+        
+        .car-detail {
+            font-size: 12px;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        /* Заявки */
+        .request-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .request-item {
+            padding: 14px;
+            background-color: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            border-left: 3px solid var(--success);
+            transition: all 0.3s ease;
+        }
+        
+        .request-item:hover {
+            background-color: rgba(255,255,255,0.08);
+        }
+        
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .request-car {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .request-status {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background-color: rgba(255, 159, 0, 0.2);
+            color: var(--warning);
+        }
+        
+        .status-in-progress {
+            background-color: rgba(0, 166, 80, 0.2);
+            color: var(--success);
+        }
+        
+        .status-completed {
+            background-color: rgba(255,255,255,0.1);
+            color: var(--gray);
+        }
+        
+        .request-service {
+            color: var(--light);
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        
+        .request-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        /* Услуги */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        
+        .service-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 15px 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .service-item:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .service-icon {
+            font-size: 24px;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        
+        .service-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        /* Навигация */
+        .nav-tabs {
+            display: flex;
+            background-color: var(--secondary);
+            border-radius: 12px;
+            padding: 6px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--dark-gray);
+        }
+        
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .nav-tab.active {
+            background: linear-gradient(to right, var(--accent), var(--accent-light));
+            color: white;
+            box-shadow: 0 2px 8px rgba(225, 6, 0, 0.3);
+        }
+        
+        /* Футер */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 25px 16px 20px;
+            border-top: 2px solid var(--accent);
+            margin-top: 30px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .social-link {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            font-size: 12px;
+            color: var(--gray);
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid var(--dark-gray);
+        }
+        
+        /* Новые блоки */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--accent), #b30000);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .promo-banner::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+        
+        .promo-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .promo-text {
+            font-size: 14px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid var(--dark-gray);
+        }
+        
+        .stat-card-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+        
+        .stat-card-label {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 3px;
+            width: 65%;
+        }
+        
+        .master-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .master-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #ff4d4d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .master-info {
+            flex: 1;
+        }
+        
+        .master-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .master-specialty {
+            font-size: 12px;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 5px;
+        }
+        
+        .rating-stars {
+            color: var(--warning);
+        }
+        
+        .rating-value {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+        
+        .schedule-day {
+            font-weight: 600;
+        }
+        
+        .schedule-time {
+            color: var(--gray);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+        
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--accent), transparent);
+            margin: 20px 0;
+        }
+        
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        /* Утилиты */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-16 {
+            margin-top: 16px;
+        }
+        
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Нижняя навигация */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--secondary);
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid var(--dark-gray);
+            max-width: 375px;
+            margin: 0 auto;
+            z-index: 100;
+        }
+        
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            color: var(--gray);
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+        
+        .nav-item.active {
+            color: var(--accent);
+            background: rgba(225, 6, 0, 0.1);
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        
+        .nav-label {
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <div class="logo-text">AutoSport Pro</div>
+            </div>
+            <div class="notification-bell">
+                <i class="fas fa-bell"></i>
+            </div>
+        </div>
+        
+        <div class="user-info">
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="user-details">
+                <div class="user-name">Александр Воронов</div>
+                <div class="user-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Москва, ул. Спортивная, 15</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="user-stats">
+            <div class="stat-item">
+                <div class="stat-value">3</div>
+                <div class="stat-label">Авто</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">12</div>
+                <div class="stat-label">Заявки</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Активные</div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="promo-banner">
+            <div class="promo-title">СЕЗОННОЕ ОБСЛУЖИВАНИЕ</div>
+            <div class="promo-text">Скидка 15% на все виды работ до конца месяца</div>
+            <button class="btn btn-primary">
+                <i class="fas fa-gift"></i> Получить скидку
+            </button>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active">
+                <i class="fas fa-home"></i> Главная
+            </div>
+            <div class="nav-tab">
+                <i class="fas fa-car"></i> Авто
+            </div>
+            <div class="nav-tab">
+                <i class="fas fa-clipboard-list"></i> Заявки
+            </div>
+            <div class="nav-tab">
+                <i class="fas fa-cog"></i> Настройки
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <i class="fas fa-car-side"></i> Мои автомобили
+                </div>
+                <button class="btn btn-primary btn-sm">
+                    <i class="fas fa-plus"></i> Добавить
+                </button>
+            </div>
+            
+            <div class="car-list">
+                <div class="car-item">
+                    <div class="car-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="car-info">
+                        <div class="car-model">Porsche 911 Carrera</div>
+                        <div class="car-details">
+                            <div class="car-detail">
+                                <i class="fas fa-calendar"></i> 2021 г.в.
+                            </div>
+                            <div class="car-detail">
+                                <i class="fas fa-gas-pump"></i> Бензин
+                            </div>
+                            <div class="car-detail">
+                                <i class="fas fa-horse-head"></i> 385 л.с.
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="car-item">
+                    <div class="car-icon">
+                        <i class="fas fa-shuttle-van"></i>
+                    </div>
+                    <div class="car-info">
+                        <div class="car-model">Audi Q7</div>
+                        <div class="car-details">
+                            <div class="car-detail">
+                                <i class="fas fa-calendar"></i> 2019 г.в.
+                            </div>
+                            <div class="car-detail">
+                                <i class="fas fa-gas-pump"></i> Дизель
+                            </div>
+                            <div class="car-detail">
+                                <i class="fas fa-horse-head"></i> 249 л.с.
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <i class="fas fa-tachometer-alt"></i> Активные заявки
+                </div>
+                <button class="btn btn-primary btn-sm">
+                    <i class="fas fa-plus"></i> Новая
+                </button>
+            </div>
+            
+            <div class="request-list">
+                <div class="request-item">
+                    <div class="request-header">
+                        <div class="request-car">
+                            <i class="fas fa-car"></i> Porsche 911 Carrera
+                        </div>
+                        <div class="request-status status-in-progress">В работе</div>
+                    </div>
+                    <div class="request-service">Тюнинг выхлопной системы + чип-тюнинг</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="request-details">
+                        <div class="request-date">Создана: 15.10.2023</div>
+                        <div class="request-cost">~ 85 000 ₽</div>
+                    </div>
+                </div>
+                
+                <div class="request-item">
+                    <div class="request-header">
+                        <div class="request-car">
+                            <i class="fas fa-shuttle-van"></i> Audi Q7
+                        </div>
+                        <div class="request-status status-pending">Ожидание</div>
+                    </div>
+                    <div class="request-service">Замена масла и всех фильтров + диагностика</div>
+                    <div class="request-details">
+                        <div class="request-date">Создана: 18.10.2023</div>
+                        <div class="request-cost">~ 12 500 ₽</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <i class="fas fa-concierge-bell"></i> Популярные услуги
+                </div>
+                <button class="btn btn-secondary btn-sm">
+                    <i class="fas fa-ellipsis-h"></i>
+                </button>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-oil-can"></i>
+                    </div>
+                    <div class="service-name">Замена масла</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <div class="service-name">Диагностика</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <div class="service-name">Покраска</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="service-name">Ремонт ДВС</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <i class="fas fa-user-cog"></i> Назначенные мастера
+                </div>
+            </div>
+            
+            <div class="master-card">
+                <div class="master-avatar">ИК</div>
+                <div class="master-info">
+                    <div class="master-name">Иван Ковалев</div>
+                    <div class="master-specialty">
+                        <i class="fas fa-wrench"></i> Специалист по двигателям
+                    </div>
+                    <div class="rating">
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="rating-value">4.7</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="master-card">
+                <div class="master-avatar">ПС</div>
+                <div class="master-info">
+                    <div class="master-name">Петр Сидоров</div>
+                    <div class="master-specialty">
+                        <i class="fas fa-paint-brush"></i> Кузовной специалист
+                    </div>
+                    <div class="rating">
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="rating-value">5.0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <i class="fas fa-chart-line"></i> Статистика обслуживания
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-value">8</div>
+                    <div class="stat-card-label">Завершено услуг</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-value">2</div>
+                    <div class="stat-card-label">Текущие ремонты</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-value">142к</div>
+                    <div class="stat-card-label">Пробег, км</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-value">94%</div>
+                    <div class="stat-card-label">Удовлетворенность</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <i class="fas fa-headset"></i> Связь с поддержкой
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 12px; margin-bottom: 12px;">
+                <button class="btn btn-primary" style="flex: 1;">
+                    <i class="fas fa-phone-alt"></i> Заказать звонок
+                </button>
+                <button class="btn btn-secondary" style="flex: 1;">
+                    <i class="fas fa-comments"></i> Чат
+                </button>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone" style="color: var(--accent);"></i>
+                    <span>+7 (495) 123-45-67</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope" style="color: var(--accent);"></i>
+                    <span>support@autosport.ru</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock" style="color: var(--accent);"></i>
+                    <span>Пн-Сб: 9:00-21:00, Вс: 10:00-18:00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-wrench"></i> Наши услуги</h4>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-cog"></i> Техобслуживание</a>
+                    <a href="#"><i class="fas fa-search"></i> Диагностика</a>
+                    <a href="#"><i class="fas fa-engine"></i> Ремонт двигателя</a>
+                    <a href="#"><i class="fas fa-paint-brush"></i> Кузовные работы</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-map-marker-alt"></i> Контакты</h4>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (495) 123-45-67</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@autosport.ru</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-location-arrow"></i>
+                        <span>Москва, ул. Спортивная, 15</span>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#" class="social-link">
+                        <i class="fab fa-vk"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            © 2023 AutoSport Service. Все права защищены. <span class="badge">PREMIUM</span>
+        </div>
+    </footer>
+
+    <div class="bottom-nav">
+        <div class="nav-item active">
+            <div class="nav-icon"><i class="fas fa-home"></i></div>
+            <div class="nav-label">Главная</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-car"></i></div>
+            <div class="nav-label">Авто</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-clipboard-list"></i></div>
+            <div class="nav-label">Заявки</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-user"></i></div>
+            <div class="nav-label">Профиль</div>
+        </div>
+    </div>
+
+    <script>
+        // Простая логика переключения вкладок
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Переключение нижней навигации
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Анимация появления элементов при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.classList.add('fade-in');
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+        
+        // Добавление интерактивности кнопкам
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+        
+        // Имитация прогресса заявки
+        const progressFill = document.querySelector('.progress-fill');
+        let progress = 65;
+        
+        setInterval(() => {
+            progress = (progress + 5) % 100;
+            progressFill.style.width = `${progress}%`;
+        }, 3000);
+    </script>
+</body>
+</html>
